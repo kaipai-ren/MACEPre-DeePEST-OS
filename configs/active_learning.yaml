@@ -11,8 +11,8 @@ committee:
 training:
   train_name_prefix: DORTS-9k
   num_workers: 4
-  batch_size: 256
-  valid_batch_size: 512
+  batch_size: 120
+  valid_batch_size: 120
   eval_interval: 5
   enable_cueq: true
   validate_train_xyz: true
@@ -28,7 +28,7 @@ training:
     correlation: 3
     num_interactions: 2
     r_max: 5.0
-    num_channels: 256
+    num_channels: 128
     max_L: 2
     default_dtype: float32
     device: cuda
