@@ -125,23 +125,26 @@ as a ready-to-use Sella input example.
 
 ## Benchmarks
 
-The repository currently contains seven benchmark collections:
+The [internal energy and force test set](benchmarks/internal-test-set/README.md)
+contains the 49,138 held-out configurations from DORTS, RGD1, and Transition1x
+used in Fig. 2c,d. Each configuration includes its DFT electronic energy (eV)
+and atomic forces (eV/Å).
 
-- `DORTS-100`
-- `RGD1-100`
-- `T1x-100`
-- `OrgReact`
-- `Ugi`
-- `Biginelli`
-- `Metal-Lewis-Acid`
+The [reaction benchmark overview](benchmarks/README.md) summarizes the seven
+collections used to evaluate transition-state geometries and reaction barriers.
 
-Each benchmark directory contains its own README describing the calculation
-workflow, energy definitions, and structure counts. A cross-benchmark overview
-is provided in `benchmarks/README.md`.
+| Benchmark | Data and scope |
+| --- | --- |
+| [DORTS-100](benchmarks/DORTS-100/README.md), [RGD1-100](benchmarks/RGD1-100/README.md), [T1x-100](benchmarks/T1x-100/README.md) | Each collection contains 100 transition-state initial guesses, with optimized geometries and electronic energies. |
+| [OrgReact](benchmarks/OrgReact/README.md) | Organic reaction transition states and electronic energies from the Sella and Gaussian workflows. The Gaussian workflow also provides gas-phase Gibbs free energies. |
+| [Ugi](benchmarks/Ugi/README.md) | The [gas-phase Gibbs barrier table](benchmarks/Ugi/gas_phase_barriers.csv) gives forward and reverse barriers for each successfully optimized pathway in Fig. 5c. The Ugi README reports sample sizes and barrier-ranking statistics. |
+| [Biginelli](benchmarks/Biginelli/README.md) | Transition-state structures and gas-phase Gibbs free energies for seven elementary pathways in the Biginelli reaction. |
+| [Metal-Lewis-Acid](benchmarks/Metal-Lewis-Acid/README.md) | Structures and gas-phase Gibbs free energies for three reaction classes under seven Lewis acid conditions. |
 
-Benchmark XYZ metadata use eV. Initial-guess XYZ comment lines are blank.
-Optimized structures contain only the benchmark-relevant energy/free-energy
-fields described in the corresponding README.
+Each collection's README documents its calculation workflow, energy definitions,
+and structure counts. In the reaction benchmark XYZ files, initial guesses have
+a blank comment line. For optimized structures, the comment line gives the
+electronic energy, Gibbs free energy, or both, in eV.
 
 ## Reproducibility
 

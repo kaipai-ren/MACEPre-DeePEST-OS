@@ -3,6 +3,8 @@
 The large reaction-path sampling data and the final DFT-labeled active-learning
 training dataset are distributed separately through Zenodo.
 
+The [independent internal test set](../benchmarks/internal-test-set/README.md) for Fig. 2c,d is available in this repository.
+
 ## Zenodo record
 
 ```text

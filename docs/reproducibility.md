@@ -110,7 +110,12 @@ Released benchmark structures are under `benchmarks/`. The repository
 contains the initial structures and the optimized structures/energies used for
 the reported comparisons.
 
-The benchmark families are:
+The [internal test set](../benchmarks/internal-test-set/README.md) provides
+reference energies and atomic forces for Fig. 2c,d. For Fig. 5c, download the
+[Ugi CSV](../benchmarks/Ugi/gas_phase_barriers.csv) and follow the
+[barrier and ranking definitions](../benchmarks/Ugi/README.md#gas-phase-barrier-table).
+
+The reaction benchmark families are:
 
 ```text
 DORTS-100

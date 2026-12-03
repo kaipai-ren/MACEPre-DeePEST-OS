@@ -56,7 +56,8 @@ solution-phase value, a ωB97M-V/def2-TZVP SMD(toluene) single-point calculation
 is performed on the MACEpre-DeePEST-OS-optimized geometry and combined with
 the Gibbs thermal correction from the MACEpre-DeePEST-OS frequency analysis.
 
-For MACE-OMol, the TS and reactant XYZ files contain electronic energy only. The product XYZ files additionally contain gas-phase Gibbs free energies extracted directly from the corresponding original MACE-OMol Ugi product XYZ files. Thus, product Gibbs free energies are available, but complete MACE-OMol Gibbs activation barriers cannot be calculated from the currently archived TS/reactant metadata alone.
+The MACE-OMol XYZ files for all 22 pathways include gas-phase Gibbs free energies
+for the transition state, reactant and product.
 
 For the Active-learning model, the available optimized geometries and corresponding electronic and gas-phase Gibbs free energies were taken from the original Active-learning Ugi XYZ results. Only complete TS/reactant/product triplets are retained. SMD(toluene) Gibbs free energies are not included in this dataset.
 
@@ -66,7 +67,7 @@ For the Active-learning model, the available optimized geometries and correspond
 | --- | ---: | ---: | ---: | --- | --- | --- |
 | `initial-guess-ts` | 22 | — | — | No | No | No |
 | `DFT-opt` | 22 | 22 | 22 | Yes | Yes | Yes |
-| `MACE-OMol-opt` | 22 | 22 | 22 | Yes | Products only | No |
+| `MACE-OMol-opt` | 22 | 22 | 22 | Yes | Yes | No |
 | `Active-learning-opt` | 18 | 18 | 18 | Yes | Yes | No |
 | `MACEpre-DeePEST-OS` | 22 | 22 | 22 | Yes | Yes | Yes |
 
@@ -79,19 +80,11 @@ For DFT and MACEpre-DeePEST-OS, the XYZ comment line has the form:
 energy=<electronic energy> gibbs_free_energy_gas=<gas-phase Gibbs free energy> gibbs_free_energy_smd_toluene=<SMD(toluene) Gibbs free energy>
 ```
 
-For MACE-OMol, the `ts/` and `reactant/` XYZ comment lines contain only:
-
-```text
-energy=<electronic energy>
-```
-
-The `product/` XYZ comment lines contain two quantities, both in eV:
+For MACE-OMol, all three structure folders use the following fields (eV).
 
 ```text
 energy=<electronic energy> gibbs_free_energy_gas=<gas-phase Gibbs free energy>
 ```
-
-The new product Gibbs values were taken from `E:/work/rmlp/OOD_tests/ugi/Ugi/MACE-OMol-opt/product/`. Existing electronic energies and geometries were preserved unchanged.
 
 For Active-learning, each XYZ comment line contains the two available quantities (both in eV):
 
@@ -99,4 +92,26 @@ For Active-learning, each XYZ comment line contains the two available quantities
 energy=<electronic energy> gibbs_free_energy_gas=<gas-phase Gibbs free energy>
 ```
 
-The Active-learning XYZ files retain their original atom order and coordinates. They were copied without alteration from `E:/work/rmlp/OOD_tests/ugi/Ugi/Active-learning-opt/`; note that `Reaction-G-TS2.xyz` has a different atom ordering from the DFT reference although its elemental composition and atom count agree.
+The Active-learning XYZ files retain their original atom order and coordinates. For this model, `Reaction-G-TS2.xyz` has a different atom ordering from the DFT reference although its elemental composition and atom count agree.
+
+## Gas-phase barrier table
+
+[Download the CSV](gas_phase_barriers.csv) for Fig. 5c. Each row identifies
+one pathway and one method. The three absolute Gibbs free energies are in eV.
+The forward barrier is (G_TS − G_reactant) × 23.06054783061903 and the reverse
+barrier is (G_TS − G_product) × 23.06054783061903, both in kcal/mol.
+
+Match model and DFT values by pathway and direction. The MAE is the arithmetic
+mean of the absolute differences over both directions. For the 22 complete
+pathways, compare all unordered pairs of the 44 barriers (946 pairs). A pair
+agrees when its two barriers have the same relative order as in DFT. There
+are no ties in these complete sets.
+
+| Model | Pathways | Barriers | MAE (kcal/mol) | Pairs in DFT order |
+| --- | ---: | ---: | ---: | ---: |
+| MACE-OMol | 22 | 44 | 1.92 | 874/946 (92.4%) |
+| MACEpre-DeePEST-OS | 22 | 44 | 1.53 | 891/946 (94.2%) |
+| Active-learning | 18 | 36 | 3.64 | 551/630 (87.5%) |
+
+On the same 18 pathways completed by all three models, the MAEs are 1.56,
+1.39 and 3.64 kcal/mol, respectively.

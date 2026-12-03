@@ -5,6 +5,11 @@ optimization, electronic energies, and Gibbs free-energy barriers in the study.
 Each benchmark has its own README with the exact contents and calculation
 definitions.
 
+The [internal energy and force test set](internal-test-set/README.md) is a
+separate configuration-level benchmark for Fig. 2c,d. The reaction-level
+benchmarks are listed below. The [Ugi barrier table](Ugi/gas_phase_barriers.csv)
+contains the gas-phase results used in Fig. 5c.
+
 ## Overview
 
 | Benchmark | Scope | Main archived quantities |
